@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="LangGraph Harness">
+  <rect width="128" height="128" rx="24" fill="#0B6E4F"/>
+  <circle cx="34" cy="64" r="12" fill="#DFF6EC"/>
+  <circle cx="64" cy="34" r="12" fill="#DFF6EC"/>
+  <circle cx="64" cy="94" r="12" fill="#DFF6EC"/>
+  <circle cx="94" cy="64" r="12" fill="#DFF6EC"/>
+  <path d="M42 58 58 42M70 42 86 58M42 70 58 86M70 86 86 70" stroke="#DFF6EC" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="64" cy="64" r="10" fill="#FFE27A"/>
+</svg>

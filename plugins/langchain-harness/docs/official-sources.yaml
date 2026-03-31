@@ -1,0 +1,254 @@
+generated_on: 2026-03-31
+sources:
+  - id: use-these-docs
+    title: Use these docs
+    url: https://docs.langchain.com/use-these-docs
+    layer: cross-cutting
+    role: docs-entrypoint
+    version_sensitive: false
+    last_verified: 2026-03-31
+  - id: langgraph-v1
+    title: What's new in LangGraph v1
+    url: https://docs.langchain.com/oss/python/releases/langgraph-v1
+    layer: langgraph
+    role: release-notes
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langgraph-overview
+    title: LangGraph overview
+    url: https://docs.langchain.com/oss/python/langgraph/overview
+    layer: langgraph
+    role: overview
+    version_sensitive: false
+    last_verified: 2026-03-31
+  - id: langchain-v1
+    title: LangChain v1 release notes
+    url: https://docs.langchain.com/oss/python/releases/langchain-v1
+    layer: langchain
+    role: release-notes
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: graph-api
+    title: LangGraph Graph API overview
+    url: https://docs.langchain.com/oss/python/langgraph/graph-api
+    layer: langgraph
+    role: core-api
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: use-graph-api
+    title: Use the graph API
+    url: https://docs.langchain.com/oss/python/langgraph/use-graph-api
+    layer: langgraph
+    role: examples
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langgraph-persistence
+    title: LangGraph persistence
+    url: https://docs.langchain.com/oss/python/langgraph/persistence
+    layer: langgraph
+    role: memory-and-durability
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langgraph-add-memory
+    title: Add memory
+    url: https://docs.langchain.com/oss/python/langgraph/add-memory
+    layer: langgraph
+    role: memory-examples
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langgraph-streaming
+    title: LangGraph streaming
+    url: https://docs.langchain.com/oss/python/langgraph/streaming
+    layer: langgraph
+    role: streaming
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-overview
+    title: LangChain overview
+    url: https://docs.langchain.com/oss/python/langchain/overview
+    layer: langchain
+    role: overview-and-examples
+    version_sensitive: false
+    last_verified: 2026-03-31
+  - id: agents
+    title: LangChain agents
+    url: https://docs.langchain.com/oss/python/langchain/agents
+    layer: langchain
+    role: agent-surface
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-tools
+    title: LangChain tools
+    url: https://docs.langchain.com/oss/python/langchain/tools
+    layer: langchain
+    role: tools
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-middleware-overview
+    title: LangChain middleware overview
+    url: https://docs.langchain.com/oss/python/langchain/middleware/overview
+    layer: langchain
+    role: middleware
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-middleware-built-in
+    title: Prebuilt middleware
+    url: https://docs.langchain.com/oss/python/langchain/middleware/built-in
+    layer: langchain
+    role: built-in-middleware
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-middleware-custom
+    title: Custom middleware
+    url: https://docs.langchain.com/oss/python/langchain/middleware/custom
+    layer: langchain
+    role: middleware-examples
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-middleware-integrations
+    title: Middleware integrations
+    url: https://docs.langchain.com/oss/python/integrations/middleware
+    layer: langchain
+    role: provider-specific-middleware
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-context-engineering
+    title: Context engineering in agents
+    url: https://docs.langchain.com/oss/python/langchain/context-engineering
+    layer: langchain
+    role: context-engineering
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-human-in-the-loop
+    title: Human-in-the-loop
+    url: https://docs.langchain.com/oss/python/langchain/human-in-the-loop
+    layer: langchain
+    role: hitl
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-streaming-overview
+    title: LangChain streaming overview
+    url: https://docs.langchain.com/oss/python/langchain/streaming/overview
+    layer: langchain
+    role: streaming
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-multi-agent
+    title: LangChain multi-agent
+    url: https://docs.langchain.com/oss/python/langchain/multi-agent/index
+    layer: langchain
+    role: multi-agent-patterns
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-multi-agent-handoffs
+    title: LangChain handoffs
+    url: https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs
+    layer: langchain
+    role: handoffs-pattern
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-multi-agent-skills
+    title: LangChain skills
+    url: https://docs.langchain.com/oss/python/langchain/multi-agent/skills
+    layer: langchain
+    role: skills-pattern
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-multi-agent-router
+    title: LangChain router
+    url: https://docs.langchain.com/oss/python/langchain/multi-agent/router
+    layer: langchain
+    role: router-pattern
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-multi-agent-custom-workflow
+    title: LangChain custom workflow
+    url: https://docs.langchain.com/oss/python/langchain/multi-agent/custom-workflow
+    layer: langchain
+    role: custom-workflow-pattern
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-subagents
+    title: LangChain subagents
+    url: https://docs.langchain.com/oss/python/langchain/multi-agent/subagents
+    layer: langchain
+    role: supervisor-pattern
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-subagents-tutorial
+    title: Build a personal assistant with subagents
+    url: https://docs.langchain.com/oss/python/langchain/multi-agent/subagents-personal-assistant
+    layer: langchain
+    role: subagents-tutorial
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-router-tutorial
+    title: Build a multi-source knowledge base with routing
+    url: https://docs.langchain.com/oss/python/langchain/multi-agent/router-knowledge-base
+    layer: langchain
+    role: router-tutorial
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: langchain-skills-tutorial
+    title: Build a SQL assistant with on-demand skills
+    url: https://docs.langchain.com/oss/python/langchain/multi-agent/skills-sql-assistant
+    layer: langchain
+    role: skills-tutorial
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: runtime
+    title: LangChain runtime
+    url: https://docs.langchain.com/oss/python/langchain/runtime
+    layer: langchain
+    role: runtime-context
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: interrupts
+    title: LangGraph interrupts
+    url: https://docs.langchain.com/oss/python/langgraph/interrupts
+    layer: langgraph
+    role: hitl
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: deepagents-harness
+    title: Deep Agents harness capabilities
+    url: https://docs.langchain.com/oss/python/deepagents/harness
+    layer: deepagents
+    role: harness-capabilities
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: deepagents-skills
+    title: Deep Agents skills
+    url: https://docs.langchain.com/oss/python/deepagents/skills
+    layer: deepagents
+    role: skills-and-examples
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: deepagents-context-engineering
+    title: Deep Agents context engineering
+    url: https://docs.langchain.com/oss/python/deepagents/context-engineering
+    layer: deepagents
+    role: context-management
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: deepagents-subagents
+    title: Deep Agents subagents
+    url: https://docs.langchain.com/oss/python/deepagents/subagents
+    layer: deepagents
+    role: multi-agent
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: deepagents-deep-research
+    title: Build a deep research agent
+    url: https://docs.langchain.com/oss/python/deepagents/deep-research
+    layer: deepagents
+    role: research-decomposition
+    version_sensitive: true
+    last_verified: 2026-03-31
+  - id: releases-changelog
+    title: Shared Python changelog
+    url: https://docs.langchain.com/oss/python/releases/changelog
+    layer: cross-cutting
+    role: version-check
+    version_sensitive: true
+    last_verified: 2026-03-31

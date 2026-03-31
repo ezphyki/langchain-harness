@@ -1,0 +1,42 @@
+{
+  "name": "langchain-harness",
+  "version": "0.1.0",
+  "description": "Codex harness that keeps LangGraph, LangChain, and Deep Agents work aligned with current official patterns.",
+  "author": {
+    "name": "Pina"
+  },
+  "homepage": "https://docs.langchain.com/",
+  "license": "MIT",
+  "keywords": [
+    "langgraph",
+    "langchain",
+    "deepagents",
+    "agent-harness",
+    "coding"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "LangGraph / LangChain Harness",
+    "shortDescription": "Research, scaffold, and review against current official patterns",
+    "longDescription": "Use the bundled langgraph-docs skill to research official LangGraph, LangChain, and Deep Agents guidance, choose the right abstraction, and review implementations against current recommended patterns.",
+    "developerName": "Pina",
+    "category": "Coding",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://docs.langchain.com/",
+    "privacyPolicyURL": "https://www.langchain.com/privacy-policy",
+    "termsOfServiceURL": "https://www.langchain.com/terms-of-service",
+    "defaultPrompt": [
+      "Research the current LangGraph v1 pattern for this workflow",
+      "Decide whether this should use create_agent, StateGraph, or create_deep_agent",
+      "Review this agent code for deprecated or non-official patterns"
+    ],
+    "brandColor": "#0B6E4F",
+    "composerIcon": "./assets/langgraph-harness.svg",
+    "logo": "./assets/langgraph-harness.svg",
+    "screenshots": []
+  }
+}

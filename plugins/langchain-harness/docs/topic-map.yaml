@@ -1,0 +1,100 @@
+topics:
+  abstraction-choice:
+    description: Decide whether to use create_agent, StateGraph, or create_deep_agent.
+    source_ids:
+      - langchain-overview
+      - langchain-v1
+      - langgraph-v1
+      - graph-api
+      - deepagents-harness
+  hitl:
+    description: Human approval, interrupts, resume flows, and command-based continuation.
+    source_ids:
+      - langchain-human-in-the-loop
+      - interrupts
+      - langgraph-persistence
+      - langgraph-v1
+  memory:
+    description: Short-term memory, long-term memory, stores, checkpoints, and persistence-backed memory.
+    source_ids:
+      - langgraph-persistence
+      - langgraph-add-memory
+      - runtime
+      - deepagents-context-engineering
+  skills:
+    description: Deep Agents skills, skill loading, and skill example references.
+    source_ids:
+      - deepagents-skills
+      - deepagents-harness
+      - deepagents-context-engineering
+  streaming:
+    description: Stream modes, token streaming, progress updates, and streaming with HITL.
+    source_ids:
+      - langgraph-streaming
+      - langchain-streaming-overview
+      - langchain-human-in-the-loop
+  tools:
+    description: Tool creation, ToolRuntime, ToolNode, and prebuilt tool usage.
+    source_ids:
+      - langchain-tools
+      - runtime
+      - graph-api
+  middleware:
+    description: Middleware hooks, built-in middleware, provider-specific integrations, custom middleware, and context engineering.
+    source_ids:
+      - langchain-middleware-overview
+      - langchain-middleware-built-in
+      - langchain-middleware-integrations
+      - langchain-middleware-custom
+      - langchain-context-engineering
+      - langchain-human-in-the-loop
+  multi-agent:
+    description: Supervisor, subagent, handoff, router, custom workflow, task delegation, and multi-worker orchestration.
+    source_ids:
+      - langchain-multi-agent
+      - langchain-multi-agent-handoffs
+      - langchain-multi-agent-skills
+      - langchain-multi-agent-router
+      - langchain-multi-agent-custom-workflow
+      - langchain-subagents
+      - langchain-subagents-tutorial
+      - langchain-router-tutorial
+      - langchain-skills-tutorial
+      - deepagents-subagents
+      - deepagents-deep-research
+  handoffs:
+    description: Agent-to-agent transfer, state-driven transitions, and direct-user handoff flows.
+    source_ids:
+      - langchain-multi-agent-handoffs
+      - langchain-multi-agent
+      - langchain-multi-agent-custom-workflow
+  router:
+    description: Routing classification, fan-out, synthesis, and routing tutorials.
+    source_ids:
+      - langchain-multi-agent-router
+      - langchain-router-tutorial
+      - langchain-multi-agent
+  subagents:
+    description: Supervisor-driven subagents, context isolation, and subagent tutorials.
+    source_ids:
+      - langchain-subagents
+      - langchain-subagents-tutorial
+      - deepagents-subagents
+      - deepagents-deep-research
+  multi-agent-skills:
+    description: LangChain multi-agent skills pattern and skills tutorials.
+    source_ids:
+      - langchain-multi-agent-skills
+      - langchain-skills-tutorial
+      - deepagents-skills
+  examples:
+    description: Official end-to-end or near end-to-end usage examples and example-oriented guides.
+    source_ids:
+      - langchain-overview
+      - use-graph-api
+      - langchain-human-in-the-loop
+      - langgraph-streaming
+      - langchain-subagents-tutorial
+      - langchain-router-tutorial
+      - langchain-skills-tutorial
+      - deepagents-skills

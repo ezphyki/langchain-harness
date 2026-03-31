@@ -1,0 +1,190 @@
+approved_patterns:
+  - id: standard-agent-loop
+    choose: langchain.agents.create_agent
+    when_to_use: Standard tool-calling loops, middleware-driven agents, structured output, or ordinary chat assistants without custom graph topology.
+    required_signals:
+      - model-driven loop
+      - tools or middleware
+      - no custom graph routing requirements
+    key_apis:
+      - langchain.agents.create_agent
+      - context_schema
+      - middleware
+    source_ids:
+      - langchain-v1
+      - agents
+      - runtime
+  - id: custom-stategraph
+    choose: StateGraph
+    when_to_use: Explicit state, branching, reducers, durable orchestration, custom node topology, or graph-level interrupts.
+    required_signals:
+      - explicit state shape
+      - custom routing
+      - graph nodes and edges
+    key_apis:
+      - StateGraph
+      - MessagesState
+      - add_messages
+      - Command
+      - interrupt
+    source_ids:
+      - langgraph-v1
+      - graph-api
+      - interrupts
+  - id: deep-agent-harness
+    choose: create_deep_agent
+    when_to_use: Planning, task decomposition, virtual filesystem, delegated subagents, context compression, or long-running coding tasks.
+    required_signals:
+      - write_todos
+      - filesystem tools
+      - task subagents
+      - memory or backend selection
+    key_apis:
+      - create_deep_agent
+      - interrupt_on
+      - backend
+      - subagents
+      - memory
+    source_ids:
+      - deepagents-harness
+      - deepagents-context-engineering
+      - deepagents-subagents
+  - id: official-multi-agent-patterns
+    choose: supervisor subagents or Deep Agents subagents
+    when_to_use: Multiple specialized workers, multi-domain tasks, explicit comparisons, or multiple independent questions that benefit from context isolation.
+    required_signals:
+      - multiple distinct domains
+      - explicit comparison
+      - independent question bundle
+      - context isolation need
+    key_apis:
+      - create_agent
+      - tool-wrapped subagents
+      - task
+      - subagents
+    source_ids:
+      - langchain-multi-agent
+      - langchain-subagents
+      - deepagents-subagents
+      - deepagents-deep-research
+  - id: runtime-injection
+    choose: context_schema and Runtime ToolRuntime
+    when_to_use: Passing run-scoped dependencies, user context, stores, or service handles into tools and middleware.
+    required_signals:
+      - request-scoped dependencies
+      - tool access to runtime data
+    key_apis:
+      - context_schema
+      - Runtime
+      - ToolRuntime
+    source_ids:
+      - runtime
+      - graph-api
+  - id: durable-hitl
+    choose: checkpointer plus stable configurable.thread_id
+    when_to_use: Durable execution, resumability, human approval, or checkpoint-based state inspection.
+    required_signals:
+      - durable execution
+      - resumable thread
+      - approval flow
+    key_apis:
+      - checkpointer
+      - configurable.thread_id
+      - interrupt
+      - Command(resume=...)
+    source_ids:
+      - graph-api
+      - interrupts
+
+forbidden_patterns:
+  - id: deprecated-create-react-agent
+    detect:
+      - langgraph.prebuilt.create_react_agent
+      - create_react_agent(
+    reason: LangChain v1 and LangGraph v1 position create_agent as the standard agent loop surface.
+    use_instead: standard-agent-loop
+    source_ids:
+      - langchain-v1
+      - langgraph-v1
+  - id: custom-state-schema-on-create-agent
+    detect:
+      - state_schema=
+      - BaseModel
+      - dataclass
+    reason: create_agent should not rely on Pydantic or dataclass custom state schemas. Use TypedDict-compatible state or move custom orchestration into StateGraph.
+    use_instead: standard-agent-loop or custom-stategraph
+    source_ids:
+      - agents
+      - graph-api
+  - id: manual-message-merge
+    detect:
+      - state[\"messages\"] +
+      - state['messages'] +
+      - append(message)
+    reason: Chat state should use MessagesState or add_messages instead of ad hoc merge logic.
+    use_instead: custom-stategraph
+    source_ids:
+      - graph-api
+  - id: global-runtime-dependencies
+    detect:
+      - global
+      - os.environ
+      - singleton
+    reason: Request-scoped dependencies belong in context_schema, Runtime, or ToolRuntime rather than globals.
+    use_instead: runtime-injection
+    source_ids:
+      - runtime
+      - graph-api
+  - id: command-update-for-conversation-continue
+    detect:
+      - Command(update=
+    reason: Command(update=...) is not the correct input pattern for continuing an existing conversation.
+    use_instead: durable-hitl
+    source_ids:
+      - graph-api
+      - interrupts
+  - id: durable-without-thread-checkpoint
+    detect:
+      - durable execution
+      - interrupt(
+      - human-in-the-loop
+    reason: Durable or resumable behavior needs a checkpointer and a stable configurable.thread_id.
+    use_instead: durable-hitl
+    source_ids:
+      - interrupts
+      - graph-api
+
+review_checks:
+  - id: choose-the-right-abstraction
+    question: Does the implementation match the simplest approved abstraction for the requested behavior?
+    source_ids:
+      - langchain-v1
+      - graph-api
+      - deepagents-harness
+  - id: enforce-runtime-injection
+    question: Are runtime dependencies injected through context_schema, Runtime, or ToolRuntime?
+    source_ids:
+      - runtime
+      - graph-api
+  - id: enforce-chat-state-pattern
+    question: Does chat state use MessagesState or add_messages instead of manual merging?
+    source_ids:
+      - graph-api
+  - id: enforce-durable-resume-pattern
+    question: If the code claims resumability or approval flows, does it configure a checkpointer and stable thread_id and resume with Command(resume=...)?
+    source_ids:
+      - interrupts
+      - graph-api
+  - id: enforce-deep-agent-capabilities
+    question: If create_deep_agent is used, are filesystem, subagent, interrupt_on, and memory/backends configured intentionally rather than implicitly hand-waved?
+    source_ids:
+      - deepagents-harness
+      - deepagents-context-engineering
+      - deepagents-subagents
+  - id: enforce-multi-agent-research-decomposition
+    question: If the request involves multi-agent design or multiple independent questions, does the solution research each distinct aspect from official docs and synthesize the result instead of improvising from memory?
+    source_ids:
+      - langchain-multi-agent
+      - langchain-subagents
+      - deepagents-subagents
+      - deepagents-deep-research
